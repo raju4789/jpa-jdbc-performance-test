@@ -94,10 +94,10 @@ This project compares two ways to talk to the database:
 2. **N+1 Query Problem** - Loading orders with items
    - Question: How to avoid making 100+ queries?
    
-3. **Bulk Update** - Updating 25,000 products
+3. **Bulk Update** - Updating 10,000 products
    - Question: Is loading entities first necessary?
    
-4. **Single CRUD** - Reading/updating one product 1,000 times
+4. **Single CRUD** - Reading/updating one product 2,000 times
    - Question: Does JPA's cache help?
    
 5. **Bulk Delete** - Deleting orders and their items
@@ -206,17 +206,17 @@ curl -X POST "http://localhost:8080/api/performance/scenario2/n-plus-one?orderCo
 ### Scenario 3: Bulk Update Performance
 
 **What We're Testing:**
-Updating prices on 25,000 products - which method is fastest?
+Updating prices on 10,000 products - which method is fastest?
 
 **Methods Tested:**
 1. ❌ **JPA Load + Save** - Loads all entities, updates, saves (memory overhead)
 2. ⚠️ **JPA Batch Update** - Batches updates but still loads entities
-3. ❌ **JDBC Individual** - 25,000 separate UPDATE statements
+3. ❌ **JDBC Individual** - 10,000 separate UPDATE statements
 4. ✅ **JDBC Batch** - Batches all updates together
 
 **Command to Run:**
 ```bash
-curl -X POST "http://localhost:8080/api/performance/scenario3/bulk-update?recordCount=25000"
+curl -X POST "http://localhost:8080/api/performance/scenario3/bulk-update?recordCount=10000"
 ```
 
 **Test Results (Actual from live application - 10,000 records):**
@@ -241,7 +241,7 @@ curl -X POST "http://localhost:8080/api/performance/scenario3/bulk-update?record
 ### Scenario 4: Single CRUD Operations
 
 **What We're Testing:**
-Performing 1,000 individual read-and-update operations - does JPA's cache help?
+Performing 2,000 individual read-and-update operations - does JPA's cache help?
 
 **Methods Tested:**
 1. ⚠️ **JPA with Cache** - Uses first-level session cache
@@ -249,7 +249,7 @@ Performing 1,000 individual read-and-update operations - does JPA's cache help?
 
 **Command to Run:**
 ```bash
-curl -X POST "http://localhost:8080/api/performance/scenario4/single-crud?operationCount=1000"
+curl -X POST "http://localhost:8080/api/performance/scenario4/single-crud?operationCount=2000"
 ```
 
 **Test Results (Actual from live application - 2,000 operations):**
@@ -271,7 +271,7 @@ curl -X POST "http://localhost:8080/api/performance/scenario4/single-crud?operat
 ### Scenario 5: Bulk Delete with Cascades
 
 **What We're Testing:**
-Deleting 2,000 orders and their 20,000 items - what's the best cascade strategy?
+Deleting 1,000 orders and their 10,000 items - what's the best cascade strategy?
 
 **Methods Tested:**
 1. ❌ **JPA Load + Delete** - Loads all orders and items into memory first
@@ -281,7 +281,7 @@ Deleting 2,000 orders and their 20,000 items - what's the best cascade strategy?
 
 **Command to Run:**
 ```bash
-curl -X POST "http://localhost:8080/api/performance/scenario5/bulk-delete?orderCount=2000&itemsPerOrder=10"
+curl -X POST "http://localhost:8080/api/performance/scenario5/bulk-delete?orderCount=1000&itemsPerOrder=10"
 ```
 
 **Test Results (Actual from live application - 1,000 orders, 10,000 items):**
@@ -322,7 +322,7 @@ You need to calculate revenue by category:
 
 **Command to Run:**
 ```bash
-curl -X POST "http://localhost:8080/api/performance/scenario6/complex-query?productCount=5000&orderCount=2000&itemsPerOrder=8"
+curl -X POST "http://localhost:8080/api/performance/scenario6/complex-query?productCount=10000&orderCount=2000&itemsPerOrder=10"
 ```
 
 **Test Results (Actual from live application - 10,000 products, 2,000 orders):**
