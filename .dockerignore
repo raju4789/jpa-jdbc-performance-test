@@ -1,0 +1,12 @@
+# Ignore everything except what we need
+target/
+.mvn/
+mvnw
+mvnw.cmd
+.git
+.gitignore
+*.md
+.env
+.idea
+.vscode
+
